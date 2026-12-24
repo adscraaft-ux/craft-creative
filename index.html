@@ -21,43 +21,60 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--bf);line-he
 .ac{color:var(--ac)}
 .page[hidden]{display:none}
 
-/* ================= SHARED STICKY PILL NAV + SOFT LIME-GREEN ACTIVE GLOW ================= */
-#pg-home a,#pg-pricing a{color:inherit;text-decoration:none}
-#pg-home :focus-visible,#pg-pricing :focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:8px}
+/* ================= STICKY PILL NAV + SOFT LIME-GREEN ACTIVE GLOW ================= */
+#pg-home a{color:inherit;text-decoration:none}
+#pg-home :focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:8px}
 #pg-home .skip{position:absolute;left:-999px;top:8px;background:var(--ac);color:#000;padding:8px 14px;border-radius:8px;z-index:50}
 #pg-home .skip:focus{left:8px}
-#pg-home nav,#pg-pricing nav{
+#pg-home nav{
   position:sticky;top:12px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;
   max-width:1100px;margin:12px auto 0;padding:7px 8px 7px 16px;
   border:1px solid var(--bd);border-radius:999px;
   background:rgba(18,18,18,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   box-shadow:0 8px 28px rgba(0,0,0,.45);
 }
-#pg-home .logo,#pg-pricing .logo{display:flex;align-items:center;gap:10px;font-family:var(--hf);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.94rem;white-space:nowrap}
-#pg-home .logo img,#pg-pricing .logo img{display:block;object-fit:contain}
-#pg-home .links,#pg-pricing .links{display:flex;align-items:center;gap:22px;font-size:.9rem;color:var(--mut)}
-#pg-home .links a,#pg-pricing .links a{
+#pg-home .logo{display:flex;align-items:center;gap:10px;font-family:var(--hf);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.94rem;white-space:nowrap}
+#pg-home .logo img{display:block;object-fit:contain}
+#pg-home .links{display:flex;align-items:center;gap:22px;font-size:.9rem;color:var(--mut)}
+#pg-home .links a{
   padding:4px 0;white-space:nowrap;
   transition:color .22s ease,text-shadow .22s ease;
 }
-#pg-home .links a:hover,#pg-pricing .links a:hover{color:var(--fg)}
-#pg-home .links a.on,#pg-pricing .links a.on{
+#pg-home .links a:hover{color:var(--fg)}
+#pg-home .links a.on{
   color:#fff;font-weight:500;
   text-shadow:0 0 9px rgba(255,255,255,.6),0 0 20px rgba(209,254,23,.55);
 }
-#pg-home .btn,#pg-pricing .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#000;font-weight:600;font-size:.9rem;padding:10px 19px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;transition:transform .15s,box-shadow .15s}
-#pg-home .btn:hover,#pg-pricing .btn:hover{transform:translateY(-1px);box-shadow:0 0 24px rgba(209,254,23,.4)}
-#pg-home .btn.ghost,#pg-pricing .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--bd)}
-#pg-home .btn.ghost:hover,#pg-pricing .btn.ghost:hover{border-color:var(--ac);box-shadow:none}
-#pg-home .nact,#pg-pricing .nact{display:flex;align-items:center;gap:8px}
-#pg-home .wabtn,#pg-pricing .wabtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bd);background:rgba(255,255,255,.04);color:var(--fg);display:grid;place-items:center;flex:none;transition:border-color .18s,color .18s,box-shadow .18s,transform .15s}
-#pg-home .wabtn:hover,#pg-pricing .wabtn:hover{border-color:var(--ac);color:var(--ac);transform:translateY(-1px);box-shadow:0 0 18px rgba(209,254,23,.25)}
+#pg-home .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#000;font-weight:600;font-size:.9rem;padding:10px 19px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;transition:transform .16s,box-shadow .18s}
+#pg-home .btn:hover{transform:translateY(-1.5px);box-shadow:0 0 26px rgba(209,254,23,.46)}
+#pg-home .btn:active{transform:translateY(0) scale(.98)}
+#pg-home .btn:not(.ghost)::after{
+  content:"";position:absolute;top:0;bottom:0;left:-130%;width:75%;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.58) 50%,transparent 80%);
+  transform:skewX(-20deg);pointer-events:none;
+}
+#pg-home .btn:not(.ghost):hover::after{
+  animation:btnSweep .68s cubic-bezier(.22,.61,.36,1);
+}
+@keyframes btnSweep{to{left:165%}}
+#pg-home .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+#pg-home .btn.ghost:hover{border-color:var(--ac);box-shadow:none}
+#pg-home .nact{display:flex;align-items:center;gap:8px}
+#pg-home .wabtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bd);background:rgba(255,255,255,.04);color:var(--fg);display:grid;place-items:center;flex:none;transition:border-color .18s,color .18s,box-shadow .18s,transform .15s}
+#pg-home .wabtn:hover{border-color:var(--ac);color:var(--ac);transform:translateY(-1px);box-shadow:0 0 18px rgba(209,254,23,.25)}
 @keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(209,254,23,.55),0 0 10px var(--ac)}65%{box-shadow:0 0 0 7px rgba(209,254,23,0),0 0 14px var(--ac)}}
-#pg-home .eyebrow i,#pg-pricing .eyebrow i{animation:pulseDot 2.2s ease-out infinite}
+#pg-home .eyebrow i{animation:pulseDot 2.2s ease-out infinite}
 
 /* ================= HOME PAGE (CLEAN & MINIMAL ORIGINAL DESIGN) ================= */
 #pg-home .hero{position:relative;text-align:center;padding:84px 20px 62px;overflow:hidden}
-#pg-home .hero::before{content:"";position:absolute;left:50%;top:48%;width:min(900px,120vw);height:440px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(209,254,23,.19),transparent 65%);pointer-events:none}
+#pg-home .hero::before{content:"";position:absolute;left:50%;top:48%;width:min(900px,120vw);height:440px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(209,254,23,.2),transparent 65%);pointer-events:none}
+#pg-home .hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.038) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.038) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 62% 56% at 50% 44%,#000 12%,transparent 76%);
+  mask-image:radial-gradient(ellipse 62% 56% at 50% 44%,#000 12%,transparent 76%);
+}
 #pg-home .eyebrow{position:relative;display:inline-flex;align-items:center;gap:8px;font-family:var(--hf);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);border:1px solid rgba(209,254,23,.35);padding:6px 14px;border-radius:999px}
 #pg-home .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac)}
 #pg-home h1{position:relative;font-family:var(--hf);font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;font-size:clamp(2.6rem,9vw,6.3rem);margin:22px auto 0;max-width:12ch;background:linear-gradient(180deg,#fff 0%,#d9d9d9 35%,#6f6f6f 55%,#e8e8e8 75%,#8c8c8c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -101,6 +118,16 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--bf);line-he
 #pg-home .poster:focus-visible{outline:2px solid var(--ac);outline-offset:-4px}
 #pg-home .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
 #pg-home .thumb iframe.vpreview{z-index:2;pointer-events:none}
+#pg-home .pv-badge{
+  position:absolute;top:12px;left:12px;z-index:4;pointer-events:none;
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  background:rgba(10,10,10,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(209,254,23,.45);color:#fff;
+  font-family:var(--hf);font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  opacity:0;transform:translateY(-4px);transition:opacity .22s,transform .22s;
+}
+#pg-home .pv-badge i{width:6px;height:6px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac);animation:pulseDot 1.6s ease-out infinite}
+#pg-home .card.previewing .pv-badge{opacity:1;transform:none}
 #pg-home .fb{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;background:rgba(0,0,0,.84);color:var(--fg)}
 #pg-home .fb b{font-family:var(--hf);font-size:1rem}
 #pg-home .fb span{color:var(--ac);font-size:.85rem}
@@ -110,9 +137,17 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--bf);line-he
 
 /* Minimal Services + Niche Strip */
 #pg-home .bgrid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-#pg-home .bcard{border:1px solid var(--bd);border-radius:18px;padding:24px;background:var(--card);transition:border-color .2s}
-#pg-home .bcard:hover{border-color:rgba(209,254,23,.38)}
-#pg-home .bcard.hi{border-color:rgba(209,254,23,.42);background:linear-gradient(160deg,#151a05 0%,#0b0b0b 72%)}
+#pg-home .bcard{position:relative;overflow:hidden;border:1px solid var(--bd);border-radius:18px;padding:24px;background:var(--card);transition:border-color .22s,transform .22s}
+#pg-home .bcard:hover{border-color:rgba(209,254,23,.42);transform:translateY(-3px)}
+#pg-home .bcard.hi{border-color:rgba(209,254,23,.45);background:linear-gradient(160deg,#151a05 0%,#0b0b0b 72%);box-shadow:0 0 42px rgba(209,254,23,.08)}
+
+/* Cursor-Tracking Spotlight Aura on Interactive Cards */
+#pg-home .rcard,#pg-home .steps li{position:relative;overflow:hidden}
+.spot-aura{
+  position:absolute;inset:0;pointer-events:none;z-index:0;border-radius:inherit;
+  background:radial-gradient(280px circle at var(--mx,-999px) var(--my,-999px),rgba(209,254,23,.09),transparent 65%);
+}
+#pg-home .bcard>*:not(.spot-aura),#pg-home .rcard>*:not(.spot-aura),#pg-home .steps li>*:not(.spot-aura){position:relative;z-index:1}
 #pg-home .bkicker{display:inline-block;font-family:var(--hf);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:8px}
 #pg-home .bcard h3{font-family:var(--hf);font-size:1.15rem;margin:0 0 6px;line-height:1.25}
 #pg-home .bcard p{margin:0;color:var(--mut);font-size:.89rem}
@@ -191,17 +226,17 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--bf);line-he
 #pg-home .reveal.in{opacity:1;transform:none}
 
 @media(max-width:960px){
-  #pg-home nav,#pg-pricing nav{margin:12px 12px 0;gap:8px;padding:6px 8px 6px 13px}
-  #pg-home .logo,#pg-pricing .logo{font-size:.82rem;gap:7px}
-  #pg-home .links,#pg-pricing .links{gap:11px;font-size:.81rem}
-  #pg-home .links a[href="#faq"],#pg-home .links a[href="#contact"],#pg-pricing .links a[href="#p-faq"],#pg-pricing .links a[href="#p-contact"]{display:none}
-  #pg-home .wabtn,#pg-pricing .wabtn{width:34px;height:34px}
-  #pg-home nav .btn,#pg-pricing nav .btn{padding:8px 14px;font-size:.82rem}
+  #pg-home nav{margin:12px 12px 0;gap:8px;padding:6px 8px 6px 13px}
+  #pg-home .logo{font-size:.82rem;gap:7px}
+  #pg-home .links{gap:11px;font-size:.81rem}
+  #pg-home .links a[href="#faq"],#pg-home .links a[href="#contact"]{display:none}
+  #pg-home .wabtn{width:34px;height:34px}
+  #pg-home nav .btn{padding:8px 14px;font-size:.82rem}
   #pg-home .grid,#pg-home .bgrid-3,#pg-home .rgrid{grid-template-columns:repeat(2,1fr)}
   #pg-home .steps{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:640px){
-  #pg-home .links a:not(.pl):not(.on){display:none}
+  #pg-home .links a:not(.on){display:none}
   #pg-home nav .logo{font-size:.78rem;gap:8px}
   #pg-home nav .btn{padding:9px 14px;font-size:.82rem}
   #pg-home nav{padding-left:12px}
@@ -222,111 +257,6 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--bf);line-he
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 #pg-home .reveal{opacity:1;transform:none}}
 
-/* ================= PRICING PAGE (CLEAN & MINIMAL ORIGINAL DESIGN) ================= */
-#pg-pricing .hero{position:relative;text-align:center;padding:78px 20px 24px;overflow:hidden}
-#pg-pricing .hero::before{content:"";position:absolute;left:50%;top:50%;width:min(900px,120vw);height:420px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(209,254,23,.18),transparent 65%);pointer-events:none}
-#pg-pricing .eyebrow{position:relative;display:inline-flex;align-items:center;gap:8px;font-family:var(--hf);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);border:1px solid rgba(209,254,23,.35);padding:6px 14px;border-radius:999px}
-#pg-pricing .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac)}
-#pg-pricing h1{position:relative;font-family:var(--hf);font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;font-size:clamp(2.6rem,9vw,5.8rem);margin:20px auto 0;max-width:12ch;background:linear-gradient(180deg,#fff 0%,#d9d9d9 35%,#6f6f6f 55%,#e8e8e8 75%,#8c8c8c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-#pg-pricing .sub{position:relative;color:var(--mut);max-width:540px;margin:20px auto 0;font-size:1.03rem}
-#pg-pricing .jump{position:relative;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-#pg-pricing .jump a{font-size:.84rem;color:var(--mut);border:1px solid var(--bd);border-radius:999px;padding:7px 15px;transition:border-color .15s,color .15s}
-#pg-pricing .jump a:hover{color:var(--fg);border-color:var(--ac)}
-#pg-pricing .w{max-width:1100px;margin:0 auto;padding:54px 20px 8px}
-#pg-pricing .sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
-#pg-pricing h2{font-family:var(--hf);font-size:clamp(1.6rem,4vw,2.35rem);margin:0;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
-#pg-pricing .sh p{color:var(--mut);margin:0;max-width:360px;font-size:.94rem}
-#pg-pricing .card{position:relative;border:1px solid var(--bd);border-radius:24px;background:linear-gradient(160deg,#171717 0%,#0b0b0b 70%);padding:28px}
-#pg-pricing h3{font-family:var(--hf);font-size:1.85rem;font-weight:600;margin:0;line-height:1.1}
-#pg-pricing .desc{margin:6px 0 0;font-size:.91rem;color:var(--mut)}
-#pg-pricing .pill{display:inline-block;font-size:.72rem;font-weight:600;padding:4px 11px;border-radius:999px;background:rgba(209,254,23,.14);color:var(--ac);vertical-align:middle;margin-left:6px}
-#pg-pricing .pill.sub-pill{background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--fg);font-weight:500}
-#pg-pricing .price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:20px 0 6px}
-#pg-pricing .old{font-family:var(--hf);font-size:1.35rem;color:rgba(255,255,255,.4);text-decoration:line-through;text-decoration-thickness:2px}
-#pg-pricing .now{font-family:var(--hf);font-size:3.1rem;font-weight:700;line-height:1;letter-spacing:-.02em}
-#pg-pricing .per{font-size:.9rem;color:var(--mut)}
-#pg-pricing .unit{margin:0 0 20px;font-size:.88rem;color:var(--mut)}
-#pg-pricing .unit b{color:var(--fg);font-weight:600}
-#pg-pricing .save{display:inline-block;font-size:.72rem;font-weight:700;color:#000;background:var(--ac);padding:2px 9px;border-radius:999px}
-#pg-pricing .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:14px;border:1px solid var(--bd);background:#1b1b1b;color:var(--fg);font-weight:600;font-size:.95rem;cursor:pointer;transition:transform .15s,border-color .15s}
-#pg-pricing .cta:hover{transform:translateY(-2px);border-color:var(--ac)}
-#pg-pricing .cta.solid{background:var(--ac);color:#000;border-color:var(--ac)}
-#pg-pricing .cta.solid:hover{box-shadow:0 0 26px rgba(209,254,23,.45)}
-#pg-pricing .list{list-style:none;margin:20px 0 0;padding:0;font-size:.92rem}
-#pg-pricing .list li{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;color:rgba(255,255,255,.85)}
-#pg-pricing .ck{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(209,254,23,.14);color:var(--ac);display:grid;place-items:center;margin-top:1px}
-#pg-pricing .single{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
-#pg-pricing .calc{border:1px solid var(--bd);border-radius:20px;padding:20px;background:rgba(0,0,0,.4)}
-#pg-pricing .lbl{margin:0 0 10px;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-#pg-pricing .step{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--bd);border-radius:16px;padding:8px;background:#121212}
-#pg-pricing .step button{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:#222;color:var(--fg);font-size:1.4rem;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
-#pg-pricing .step button:hover{background:var(--ac);color:#000}
-#pg-pricing .qv{display:flex;align-items:baseline;justify-content:center;gap:6px;flex:1}
-#pg-pricing .qv span{color:var(--mut);font-size:.9rem}
-#pg-pricing .step input{width:3.2ch;background:none;border:0;text-align:right;font-family:var(--hf);font-size:2rem;font-weight:700;color:var(--fg);-moz-appearance:textfield;appearance:textfield;outline:none;padding:0}
-#pg-pricing .p-range{width:100%;margin:12px 0 4px;-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--ac) var(--fill,0%),rgba(255,255,255,.12) var(--fill,0%));outline:none;cursor:pointer}
-#pg-pricing .p-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ac);box-shadow:0 0 12px rgba(209,254,23,.6);cursor:pointer}
-#pg-pricing .p-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ac);box-shadow:0 0 12px rgba(209,254,23,.6);cursor:pointer}
-#pg-pricing .quick{display:flex;gap:6px;margin:10px 0 16px}
-#pg-pricing .quick button{flex:1;padding:7px 0;border-radius:10px;border:1px solid var(--bd);background:none;color:var(--mut);font-family:var(--hf);font-weight:600;font-size:.84rem;cursor:pointer;transition:all .15s}
-#pg-pricing .quick button:hover{color:var(--fg);border-color:rgba(255,255,255,.3)}
-#pg-pricing .quick button.on{background:var(--ac);border-color:var(--ac);color:#000}
-#pg-pricing .sum{border-top:1px dashed rgba(255,255,255,.16);padding-top:14px;margin-bottom:16px}
-#pg-pricing .line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.9rem;color:var(--mut);margin-bottom:10px}
-#pg-pricing .line s{color:rgba(255,255,255,.35)}
-#pg-pricing .line b{color:var(--fg)}
-#pg-pricing .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#1c1c1c;color:var(--fg);font-weight:600;font-size:.85rem}
-#pg-pricing .chip svg{color:var(--ac)}
-#pg-pricing .line.total{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--bd);align-items:center}
-#pg-pricing .line.total>span:first-child{display:flex;flex-direction:column;color:var(--fg);font-family:var(--hf);font-weight:600;font-size:1.05rem}
-#pg-pricing .line.total small{font-family:var(--bf);font-weight:500;font-size:.78rem;color:var(--ac)}
-#pg-pricing .step input::-webkit-outer-spin-button,#pg-pricing .step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-#pg-pricing .tot{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:6px 22px;border:1px solid rgba(209,254,23,.45);border-radius:999px;background:rgba(209,254,23,.06);font-family:var(--hf);font-size:1.7rem;font-weight:700;line-height:1.2;color:var(--fg)}
-#pg-pricing .unlock{margin:0 0 14px;padding:14px 16px;border-radius:14px;border:1px solid var(--ac);background:linear-gradient(135deg,rgba(209,254,23,.18),rgba(209,254,23,.04));font-size:.88rem;color:var(--fg);animation:pop .35s ease-out;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#pg-pricing .unlock[hidden]{display:none}
-#pg-pricing .unlock b{font-family:var(--hf);font-size:1rem;color:var(--ac)}
-#pg-pricing .unlock a{font-weight:600;font-size:.85rem;color:var(--fg);border-bottom:1px solid var(--ac);white-space:nowrap}
-@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
-#pg-pricing .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-#pg-pricing .plan{display:flex;flex-direction:column}
-#pg-pricing .plan .list{margin-top:20px}
-#pg-pricing .plan .now{font-size:clamp(2.4rem,3.6vw,2.9rem)}
-#pg-pricing .plan .price{flex-wrap:nowrap}
-#pg-pricing .pop{border-color:var(--ac);background:linear-gradient(160deg,#1d2306 0%,#0b0b0b 65%);box-shadow:0 0 60px rgba(209,254,23,.16)}
-#pg-pricing .badge{position:absolute;top:-13px;left:28px;background:var(--ac);color:#000;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:5px 12px;border-radius:999px}
-#pg-pricing .editor{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;padding-top:38px;border-radius:30px;border:1px solid rgba(255,255,255,.45);
-  background:radial-gradient(90% 70% at 25% 0%,rgba(255,255,255,.45),rgba(255,255,255,0) 60%),linear-gradient(170deg,#f2b8ff 0%,#de8cff 28%,#c26bf7 58%,#a14ee8 85%,#9442df 100%);
-  box-shadow:0 0 90px rgba(190,100,255,.5),0 20px 60px rgba(120,40,200,.35),inset 0 2px 0 rgba(255,255,255,.7),inset 0 -30px 60px rgba(110,30,190,.25)}
-#pg-pricing .editor h3,#pg-pricing .editor .now{color:#fff;text-shadow:0 2px 12px rgba(120,30,190,.35)}
-#pg-pricing .editor .desc,#pg-pricing .editor .per,#pg-pricing .editor .unit,#pg-pricing .editor .note{color:rgba(255,255,255,.9)}
-#pg-pricing .editor .unit b{color:#fff}
-#pg-pricing .editor .old{color:rgba(255,255,255,.6)}
-#pg-pricing .editor .pill{background:#8a1fd6;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
-#pg-pricing .editor .list li{color:#fff;font-weight:500}
-#pg-pricing .editor .ck{background:#fff;color:#a14ee8}
-#pg-pricing .editor .cta.solid{background:#fff;border-color:#fff;color:#1a1a1a;border-radius:16px;box-shadow:0 8px 24px rgba(90,20,160,.3)}
-#pg-pricing .editor .cta.solid:hover{box-shadow:0 12px 30px rgba(90,20,160,.45)}
-#pg-pricing .secret{position:absolute;top:-16px;left:28px;display:inline-flex;align-items:center;gap:7px;padding:7px 16px 7px 12px;border-radius:999px;border:2px solid #fff;background:#8a1fd6;color:#fff;font-family:var(--hf);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 6px 22px rgba(138,31,214,.55)}
-#pg-pricing .note{margin:-4px 0 18px;font-size:.8rem;color:var(--mut)}
-#pg-pricing .inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-#pg-pricing .inc li{display:flex;gap:12px;border:1px solid var(--bd);border-radius:18px;padding:20px;background:var(--card)}
-#pg-pricing .inc b{display:block;font-family:var(--hf);font-size:1.02rem;margin-bottom:4px}
-#pg-pricing .inc span:not(.ck){color:var(--mut);font-size:.88rem}
-#pg-pricing .revbox{margin-top:16px;border:1px solid rgba(209,254,23,.28);border-radius:16px;padding:18px 22px;background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.89rem;color:var(--mut)}
-#pg-pricing .revbox b{color:var(--fg);font-family:var(--hf)}
-#pg-pricing details{border-bottom:1px solid var(--bd);max-width:820px}
-#pg-pricing summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 4px;font-family:var(--hf);font-size:1.05rem;font-weight:600}
-#pg-pricing summary::-webkit-details-marker{display:none}
-#pg-pricing summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--bd);display:grid;place-items:center;color:var(--ac);font-size:1.1rem;transition:transform .2s}
-#pg-pricing details[open] summary::after{transform:rotate(45deg)}
-#pg-pricing details p{margin:0;padding:0 4px 18px;color:var(--mut);max-width:680px;font-size:.93rem}
-#pg-pricing .tail{text-align:center;padding:78px 20px 54px;margin-top:60px;border-top:1px solid var(--bd)}
-#pg-pricing .tail h2{font-size:clamp(1.9rem,5vw,3.1rem);margin-bottom:10px}
-#pg-pricing .tail p{color:var(--mut);margin:0 0 26px}
-#pg-pricing .tail .jump{margin-top:0}
-#pg-pricing .copied{display:block;height:20px;margin-top:12px;font-size:.85rem;color:var(--ac)}
-#pg-pricing footer{text-align:center;color:var(--mut);font-size:.8rem;padding:0 20px 36px}
-
 .flinks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 .flinks button{background:none;border:0;color:var(--mut);font:inherit;cursor:pointer;padding:0}
 .flinks button:hover{color:var(--ac)}
@@ -338,19 +268,23 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--bf);line-he
 .pmodal-x{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:1px solid var(--bd);background:#171717;color:var(--fg);cursor:pointer}
 .pmodal-x:hover{border-color:var(--ac);color:var(--ac)}
 
-@media(max-width:900px){#pg-pricing .plans{grid-template-columns:1fr;max-width:460px;margin:0 auto;gap:28px}
-#pg-pricing .single,#pg-pricing .editor{grid-template-columns:1fr;gap:22px}
-#pg-pricing .inc{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){#pg-pricing .links a:not(.on){display:none}
-#pg-pricing nav .logo{font-size:.78rem;gap:8px}
-#pg-pricing nav .btn{padding:9px 14px;font-size:.82rem}
-#pg-pricing nav{padding-left:12px}
-#pg-pricing .hero{padding-top:60px}
-#pg-pricing .w{padding:44px 16px 4px}
-#pg-pricing .card{padding:22px}
-#pg-pricing .now{font-size:2.7rem}
-#pg-pricing .inc{grid-template-columns:1fr}
-#pg-pricing h3{font-size:1.7rem}}
+/* Floating Glass Quick-Chat Pill */
+.float-wa{
+  position:fixed;right:20px;bottom:20px;z-index:75;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:10px 17px 10px 13px;border-radius:999px;
+  background:rgba(14,14,14,.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(209,254,23,.42);color:#fff;text-decoration:none;
+  font-family:var(--hf);font-size:.84rem;font-weight:600;
+  box-shadow:0 12px 32px rgba(0,0,0,.65),0 0 22px rgba(209,254,23,.16);
+  opacity:0;transform:translateY(16px);pointer-events:none;
+  transition:opacity .28s ease,transform .28s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.float-wa.show{opacity:1;transform:none;pointer-events:auto}
+.float-wa:hover{border-color:var(--ac);box-shadow:0 14px 36px rgba(0,0,0,.75),0 0 28px rgba(209,254,23,.32);transform:translateY(-2px)}
+.float-wa .fdot{width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac);animation:pulseDot 2s ease-out infinite}
+.float-wa svg{color:var(--ac);flex:none}
+@media(max-width:560px){.float-wa{right:14px;bottom:14px;padding:9px 14px;font-size:.79rem}}
 </style></head><body>
 
 <!-- =================================================================
@@ -366,7 +300,6 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--bf);line-he
     <a href="#services" data-hsec="services">Services</a>
     <a href="#process" data-hsec="process">How it works</a>
     <a href="#reviews" data-hsec="reviews">Reviews</a>
-    <a class="pl" href="#pricing">Pricing</a>
     <a href="#faq" data-hsec="faq">FAQ</a>
     <a href="#contact" data-hsec="contact">Contact</a>
   </div>
@@ -382,12 +315,12 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--bf);line-he
   <p class="sub">Scroll-stopping video ads for Reels, TikTok and Shorts — no creators, no shoots, no product shipping.</p>
   <div class="cta">
     <a class="btn" href="#work">See the work</a>
-    <a class="btn ghost" href="#pricing">View pricing</a>
+    <a class="btn ghost" href="#contact">Start a project</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>1+</b><span>Year</span></div>
-    <div class="stat"><b>30+</b><span>Brands</span></div>
-    <div class="stat"><b>24h</b><span>Single-Ad Delivery</span></div>
+    <div class="stat"><b data-count="1" data-suf="+">1+</b><span>Year</span></div>
+    <div class="stat"><b data-count="30" data-suf="+">30+</b><span>Brands</span></div>
+    <div class="stat"><b data-count="24" data-suf="h">24h</b><span>Single-Ad Delivery</span></div>
   </div>
 </header>
 
@@ -492,16 +425,16 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--bf);line-he
       <div class="cmp-r cmp-h"><div>Why AI UGC</div><div class="us">Crafts Creative</div><div>Traditional Shoots</div></div>
       <div class="cmp-r"><div class="ft">Setup</div><div class="usc"><b>✓</b> No shoots, no creators, no shipping</div><div class="thc">Shipping products &amp; chasing creators</div></div>
       <div class="cmp-r"><div class="ft">Speed</div><div class="usc"><b>✓</b> 24h per single video · Weekly batches</div><div class="thc">2 to 4 weeks per round</div></div>
-      <div class="cmp-r"><div class="ft">Cost</div><div class="usc"><b>✓</b> $20 – $50 per finished ad</div><div class="thc">$150 – $500+ per creator video</div></div>
+      <div class="cmp-r"><div class="ft">Production</div><div class="usc"><b>✓</b> Zero creator fees, reshoots or buyouts</div><div class="thc">High creator fees, reshoots &amp; retainers</div></div>
       <div class="cmp-r"><div class="ft">Formats</div><div class="usc"><b>✓</b> 6+ styles in one studio</div><div class="thc">One creator, one camera angle</div></div>
     </div>
 
     <div class="pbar reveal">
       <div>
-        <b>Flexible pricing — order 1 video or scale to 50/month.</b>
-        <span>Single video: <em>$50</em> · Monthly plans: <em>$600 – $1,200</em> · Dedicated editor: <em>$999/mo</em></span>
+        <b>Ready to scale your creatives? — Start with 1 test ad or build a full pipeline.</b>
+        <span><em>24h</em> single-video turnaround · <em>6+ ad formats</em> · Full commercial usage rights</span>
       </div>
-      <a class="btn" href="#pricing">View Pricing →</a>
+      <a class="btn" href="#contact">Start a Project →</a>
     </div>
   </section>
 
@@ -564,7 +497,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--bf);line-he
       </article>
       <article class="rcard">
         <div class="rstars" aria-label="5 out of 5 stars">★★★★★</div>
-        <p>“Mixing 3D cartoon explainers with expert-style reviews on the monthly plan keeps our Meta account fresh every single week. Nik makes feedback rounds effortless.”</p>
+        <p>“Mixing 3D cartoon explainers with expert-style reviews every month keeps our Meta account fresh every single week. Nik makes feedback rounds effortless.”</p>
         <div class="rwho">
           <img src="data:image/jpeg;base64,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" alt="Clara Lindqvist" loading="lazy">
           <div><b>Clara Lindqvist</b><span>Smart Home Goods · Stockholm, Sweden</span></div>
@@ -589,9 +522,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--bf);line-he
   <section class="w" id="faq">
     <div class="head"><h2>Questions</h2><p>Quick answers before you start.</p></div>
     <details><summary>What do I need to send you?</summary><p>Just your product details (store link or photos) and your script. No physical product shipping is needed — we handle everything else.</p></details>
-    <details><summary>Which ad styles can I order?</summary><p>Any style: B-roll UGC, 3D cartoon, mascot explainer, expert review, mini-movie drama or podcast. On monthly plans you can mix styles freely.</p></details>
-    <details><summary>How fast is delivery?</summary><p>Single videos take 1 day per video. Monthly plans and the dedicated editor deliver on a steady schedule agreed with you.</p></details>
-    <details><summary>What about revisions &amp; ad rights?</summary><p>Full commercial rights for Reels, TikTok and Shorts are included. Basic has limited revisions; Premium and Platinum include unlimited in-scope revisions.</p></details>
+    <details><summary>Which ad styles can I order?</summary><p>Any style: B-roll UGC, 3D cartoon, mascot explainer, expert review, mini-movie drama or podcast — mix styles freely across your projects.</p></details>
+    <details><summary>How fast is delivery?</summary><p>Single videos take 1 day per video, and larger multi-video batches deliver on a steady schedule agreed with you.</p></details>
+    <details><summary>What about revisions &amp; ad rights?</summary><p>Full commercial rights for Reels, TikTok and Shorts are included, along with fast in-scope revisions to fine-tune hooks, captions and pacing.</p></details>
   </section>
 </main>
 
@@ -643,6 +576,13 @@ if(/^https?:$/.test(location.protocol)){
   },{passive:true});
 
   document.querySelectorAll('#pg-home .grid .card').forEach(card=>{
+    const th=card.querySelector('.thumb');
+    if(th&&!th.querySelector('.pv-badge')){
+      const b=document.createElement('span');
+      b.className='pv-badge';
+      b.innerHTML='<i></i>Previewing';
+      th.appendChild(b);
+    }
     let pv=null,tm=null;
     card.addEventListener('mouseenter',()=>{
       if(card.classList.contains('playing')||window.matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches)return;
@@ -659,6 +599,7 @@ if(/^https?:$/.test(location.protocol)){
         pv.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
         pv.addEventListener('load',()=>{
           if(!pv)return;
+          card.classList.add('previewing');
           ytPost(pv.contentWindow,{event:'listening',id:1,channel:'widget'});
           stripYtCaptions(pv.contentWindow);
           if(!navigator.userActivation||navigator.userActivation.hasBeenActive){
@@ -672,6 +613,7 @@ if(/^https?:$/.test(location.protocol)){
     card.addEventListener('mouseleave',()=>{
       if(tm){clearTimeout(tm);tm=null;}
       if(pv){pv.remove();pv=null;}
+      card.classList.remove('previewing');
     });
   });
 }
@@ -685,7 +627,9 @@ document.querySelector('.grid').addEventListener('click',e=>{
     const t=c.querySelector('.thumb'); t.innerHTML=t.dataset.orig; c.classList.remove('playing');
   });
   const thumb=btn.parentElement, card=thumb.parentElement;
+  card.classList.remove('previewing');
   const oldPv=thumb.querySelector('.vpreview'); if(oldPv)oldPv.remove();
+  const oldBd=thumb.querySelector('.pv-badge'); if(oldBd)oldBd.remove();
   thumb.dataset.orig=thumb.innerHTML;
   const f=document.createElement('iframe');
   f.title=btn.getAttribute('aria-label');
@@ -738,159 +682,12 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </div>
 
-<!-- =================================================================
-     PRICING PAGE (#pg-pricing) — CLEAN, MINIMAL & SHARP
-     ================================================================= -->
-<div id="pg-pricing" class="page" hidden>
-<nav aria-label="Main">
-  <a class="logo" href="#top"><img src="data:image/webp;base64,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" alt="" width="28" height="28">Crafts Creative</a>
-  <div class="links">
-    <a href="#top">Home</a>
-    <a href="#work">Work</a>
-    <a href="#services">Services</a>
-    <a href="#process">How it works</a>
-    <a href="#reviews">Reviews</a>
-    <a class="on" href="#pricing" data-psec="pricing" aria-current="page">Pricing</a>
-    <a href="#p-faq" data-psec="p-faq">FAQ</a>
-    <a href="#p-contact" data-psec="p-contact">Contact</a>
-  </div>
-  <div class="nact">
-    <a class="wabtn" href="https://wa.me/8801624749176?text=Hi%20Nik%2C%20I%27d%20like%20help%20picking%20an%20AI%20UGC%20plan%20from%20Crafts%20Creative." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.18 8.18 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24Zm-3.52 3.66c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07s.89 2.39 1 2.56c.14.17 1.76 2.67 4.25 3.73 2.1.89 2.54.72 2.97.67.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43h-.47Z"/></svg></a>
-    <a class="btn" href="#p-contact">Get in touch</a>
-  </div>
-</nav>
-
-<header class="hero" id="p-top">
-<span class="eyebrow"><i></i>Ads that fit your budget</span>
-<h1>AI UGC Video Pricing</h1>
-<p class="sub">Send your product and script — we deliver ready-to-post 9:16 ads. Order single videos, pick a monthly plan, or hire a dedicated editor.</p>
-<div class="jump"><a href="#p-single">Single video</a><a href="#p-plans">Monthly plans</a><a href="#p-editor">Dedicated editor</a><a href="#p-includes">Included</a><a href="#p-faq">FAQ</a></div>
-</header>
-
-<section class="w" id="p-single"><div class="sh"><h2>Single video</h2><p>Need a few ads fast? Order 1 to 10 videos.</p></div>
-<div class="card single">
-<div><h3>Per video <span class="pill">1 day per video</span> <span class="pill sub-pill">No AI tool access needed</span></h3><p class="desc">One scroll-stopping AI UGC ad, made to order in any style.</p>
-<div class="price"><span class="old">$70</span><span class="now">$50</span><span class="per">/video</span></div>
-<p class="unit"><span class="save">Save $20 per video</span></p></div>
-<div class="calc">
-<p class="lbl">How many videos? (Up to 10)</p>
-<div class="step"><button type="button" id="p-dec" aria-label="Fewer videos">−</button><div class="qv"><input id="p-q" type="number" inputmode="numeric" min="1" max="10" value="1" aria-label="Number of videos"><span id="p-qu">video</span></div><button type="button" id="p-inc" aria-label="More videos">+</button></div>
-<input id="p-slider" class="p-range" type="range" min="1" max="10" step="1" value="1" aria-label="Slide number of videos">
-<div class="quick" aria-label="Quick pick"><button type="button" data-q="1">1</button><button type="button" data-q="2">2</button><button type="button" data-q="3">3</button><button type="button" data-q="5">5</button><button type="button" data-q="8">8</button><button type="button" data-q="10">10</button></div>
-<div class="sum">
-<div class="line"><span>Price per video</span><span><s>$70</s> <b>$50</b></span></div>
-<div class="line"><span>Delivery time</span><span class="chip"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span id="p-dl">1 day</span></span></div>
-<div class="line total"><span>Total<small id="p-sv"></small></span><span class="tot" id="p-tot">$50</span></div>
-</div>
-<div class="unlock" id="p-unlock" role="status" hidden></div>
-<a class="cta solid" id="p-ord" href="#">Order <span id="p-n">1 video</span></a>
-</div></div></section>
-
-<section class="w" id="p-plans"><div class="sh"><h2>Monthly plans</h2><p>With client-provided AI tool access.</p></div>
-<div class="plans">
-<article class="card plan" id="p-plan-basic">
-<h3>Basic</h3><p class="desc">For brands starting steady posting.</p>
-<div class="price"><span class="old">$800</span><span class="now">$600</span><span class="per">/month</span></div>
-<p class="unit"><b>20 videos</b> · $30 per video · <span class="save">Save $200</span></p>
-<a class="cta" href="mailto:ads.craaft@gmail.com?subject=Basic%20Plan%20%E2%80%93%2020%20AI%20UGC%20Videos%20per%20Month&amp;body=Hi%20Crafts%20Creative%20team%2C%0A%0AI%27m%20interested%20in%20the%20Basic%20monthly%20plan%20%2820%20AI%20UGC%20videos%20per%20month%2C%20%24600/month%29.%0A%0ABrand%20/%20product%20name%3A%0AWebsite%20or%20store%20link%3A%0AAd%20style%20I%27m%20interested%20in%3A%0APreferred%20start%20date%3A%0A%0AI%20can%20share%20the%20product%20details%20and%20the%20script.%0A%0ALooking%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards%2C%0A" data-gmail="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ads.craaft@gmail.com&amp;su=Basic%20Plan%20%E2%80%93%2020%20AI%20UGC%20Videos%20per%20Month&amp;body=Hi%20Crafts%20Creative%20team%2C%0A%0AI%27m%20interested%20in%20the%20Basic%20monthly%20plan%20%2820%20AI%20UGC%20videos%20per%20month%2C%20%24600/month%29.%0A%0ABrand%20/%20product%20name%3A%0AWebsite%20or%20store%20link%3A%0AAd%20style%20I%27m%20interested%20in%3A%0APreferred%20start%20date%3A%0A%0AI%20can%20share%20the%20product%20details%20and%20the%20script.%0A%0ALooking%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards%2C%0A">Get Basic</a>
-<ul class="list"><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>20 AI UGC videos / month</li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Mix any ad styles freely</li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Limited revisions</li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ready-to-post 9:16 ads</li></ul>
-</article>
-<article class="card plan pop" id="p-plan-premium">
-<span class="badge">★ Most popular</span>
-<h3>Premium</h3><p class="desc">For everyday content production.</p>
-<div class="price"><span class="old">$1,200</span><span class="now">$900</span><span class="per">/month</span></div>
-<p class="unit"><b>30 videos</b> · $30 per video · <span class="save">Save $300</span></p>
-<a class="cta solid" href="mailto:ads.craaft@gmail.com?subject=Premium%20Plan%20%E2%80%93%2030%20AI%20UGC%20Videos%20per%20Month&amp;body=Hi%20Crafts%20Creative%20team%2C%0A%0AI%27m%20interested%20in%20the%20Premium%20monthly%20plan%20%2830%20AI%20UGC%20videos%20per%20month%2C%20%24900/month%29.%0A%0ABrand%20/%20product%20name%3A%0AWebsite%20or%20store%20link%3A%0AAd%20style%20I%27m%20interested%20in%3A%0APreferred%20start%20date%3A%0A%0AI%20can%20share%20the%20product%20details%20and%20the%20script.%0A%0ALooking%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards%2C%0A" data-gmail="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ads.craaft@gmail.com&amp;su=Premium%20Plan%20%E2%80%93%2030%20AI%20UGC%20Videos%20per%20Month&amp;body=Hi%20Crafts%20Creative%20team%2C%0A%0AI%27m%20interested%20in%20the%20Premium%20monthly%20plan%20%2830%20AI%20UGC%20videos%20per%20month%2C%20%24900/month%29.%0A%0ABrand%20/%20product%20name%3A%0AWebsite%20or%20store%20link%3A%0AAd%20style%20I%27m%20interested%20in%3A%0APreferred%20start%20date%3A%0A%0AI%20can%20share%20the%20product%20details%20and%20the%20script.%0A%0ALooking%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards%2C%0A">Get Premium</a>
-<ul class="list"><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>30 AI UGC videos / month</li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Mix any ad styles freely</li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Unlimited revisions</li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ready-to-post 9:16 ads</li></ul>
-</article>
-<article class="card plan" id="p-plan-platinum">
-<h3>Platinum</h3><p class="desc">For brands running ads at scale.</p>
-<div class="price"><span class="old">$1,600</span><span class="now">$1,200</span><span class="per">/month</span></div>
-<p class="unit"><b>40 videos</b> · $30 per video · <span class="save">Save $400</span></p>
-<a class="cta" href="mailto:ads.craaft@gmail.com?subject=Platinum%20Plan%20%E2%80%93%2040%20AI%20UGC%20Videos%20per%20Month&amp;body=Hi%20Crafts%20Creative%20team%2C%0A%0AI%27m%20interested%20in%20the%20Platinum%20monthly%20plan%20%2840%20AI%20UGC%20videos%20per%20month%2C%20%241%2C200/month%29.%0A%0ABrand%20/%20product%20name%3A%0AWebsite%20or%20store%20link%3A%0AAd%20style%20I%27m%20interested%20in%3A%0APreferred%20start%20date%3A%0A%0AI%20can%20share%20the%20product%20details%20and%20the%20script.%0A%0ALooking%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards%2C%0A" data-gmail="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ads.craaft@gmail.com&amp;su=Platinum%20Plan%20%E2%80%93%2040%20AI%20UGC%20Videos%20per%20Month&amp;body=Hi%20Crafts%20Creative%20team%2C%0A%0AI%27m%20interested%20in%20the%20Platinum%20monthly%20plan%20%2840%20AI%20UGC%20videos%20per%20month%2C%20%241%2C200/month%29.%0A%0ABrand%20/%20product%20name%3A%0AWebsite%20or%20store%20link%3A%0AAd%20style%20I%27m%20interested%20in%3A%0APreferred%20start%20date%3A%0A%0AI%20can%20share%20the%20product%20details%20and%20the%20script.%0A%0ALooking%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards%2C%0A">Get Platinum</a>
-<ul class="list"><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>40 AI UGC videos / month</li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Mix any ad styles freely</li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Unlimited revisions</li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ready-to-post 9:16 ads</li></ul>
-</article>
-</div></section>
-
-<section class="w" id="p-editor"><div class="sh"><h2>Dedicated editor</h2><p>Your own UGC editor working on your brand all month.</p></div>
-<div class="card editor">
-<span class="secret"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Secret offer</span>
-<div><h3>Hire an editor <span class="pill">Save 33%</span></h3><p class="desc">Best value for high-volume creative testing every month.</p>
-<div class="price"><span class="old">$1,500</span><span class="now">$999</span><span class="per">/month</span></div>
-<p class="unit"><b>45 to 50 videos</b> · as low as $20 per video</p></div>
-<div><ul class="list"><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>45 to 50 AI UGC videos / month</li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>One dedicated editor for your brand</li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Mix any ad styles freely</li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lowest cost per video</li></ul>
-<p class="note">*Depends on video length · With client-provided AI tool access.</p>
-<a class="cta solid" href="mailto:ads.craaft@gmail.com?subject=Hire%20a%20Dedicated%20UGC%20Editor%20%E2%80%93%20%24999/month&amp;body=Hi%20Crafts%20Creative%20team%2C%0A%0AI%27d%20like%20to%20hire%20a%20dedicated%20UGC%20editor%20%28%24999/month%2C%2045%20to%2050%20videos%20per%20month%29.%0A%0ABrand%20/%20product%20name%3A%0AWebsite%20or%20store%20link%3A%0AAd%20style%20I%27m%20interested%20in%3A%0APreferred%20start%20date%3A%0A%0AI%20can%20share%20the%20product%20details%20and%20the%20script.%0A%0ALooking%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards%2C%0A" data-gmail="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ads.craaft@gmail.com&amp;su=Hire%20a%20Dedicated%20UGC%20Editor%20%E2%80%93%20%24999/month&amp;body=Hi%20Crafts%20Creative%20team%2C%0A%0AI%27d%20like%20to%20hire%20a%20dedicated%20UGC%20editor%20%28%24999/month%2C%2045%20to%2050%20videos%20per%20month%29.%0A%0ABrand%20/%20product%20name%3A%0AWebsite%20or%20store%20link%3A%0AAd%20style%20I%27m%20interested%20in%3A%0APreferred%20start%20date%3A%0A%0AI%20can%20share%20the%20product%20details%20and%20the%20script.%0A%0ALooking%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards%2C%0A">Hire an editor</a></div>
-</div></section>
-
-<section class="w" id="p-includes"><div class="sh"><h2>Every video includes</h2><p>Same studio quality from 1 video to 50.</p></div>
-<ul class="inc"><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>AI presenters</b><span>Lifelike people, experts, mascots or 3D characters.</span></div></li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Product scenes</b><span>Custom locations with your product shown clearly.</span></div></li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Voiceover</b><span>Natural voice matched to the presenter.</span></div></li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Captions &amp; hooks</b><span>Clean captions and overlays for silent viewing.</span></div></li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Music &amp; SFX</b><span>Energy-boosting music and sound design.</span></div></li><li><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Ready-to-post 9:16</b><span>Formatted for Reels, TikTok and Shorts.</span></div></li></ul>
-<div class="revbox"><b>✓ Full commercial ad rights included</b><span>Cleared for Meta, TikTok &amp; Shorts · Unlimited in-scope revisions on Premium &amp; Platinum</span></div>
-</section>
-
-<section class="w faq" id="p-faq"><div class="sh"><h2>Questions</h2></div>
-<details><summary>What do I need to send you?</summary><p>Just your product link/photos and your script. No physical product shipping is required — we handle characters, scenes, voiceover and editing.</p></details>
-<details><summary>Which ad styles can I order?</summary><p>Any style: B-roll UGC, 3D cartoon, mascot explainer, expert review, mini-movie drama or podcast. Mix styles freely on any monthly plan.</p></details>
-<details><summary>How fast is delivery?</summary><p>Single videos take 1 day each (e.g. 5 videos in ~5 days). Monthly plans and dedicated editor output run on a steady agreed schedule.</p></details>
-<details><summary>How do AI tools work on single orders vs. monthly plans?</summary><p>For single orders (1–10 videos), we cover all AI generation tools and credits for you. To keep our monthly plans and dedicated editor rates as affordable as possible ($20–$30/video), monthly production runs using your brand’s AI tool access — and we’re always happy to guide you on the best setup.</p></details>
-<details><summary>What about revisions?</summary><p>Basic includes limited revisions. Premium and Platinum include unlimited in-scope revisions.</p></details>
-<details><summary>Why is the dedicated editor 45 to 50 videos?</summary><p>Exact monthly output scales with video length — shorter Reels &amp; TikToks land closer to 50 videos/month (~$20/video).</p></details>
-<details><summary>Need more than 50 videos a month?</summary><p>Email us at ads.craaft@gmail.com and we’ll set up a custom multi-editor plan for your volume.</p></details></section>
-
-<section class="tail" id="p-contact"><h2>Let’s create content that converts.</h2><p>Not sure which option fits? Message Nik on WhatsApp or email us directly.</p>
-<div class="jump"><a class="btn" href="https://wa.me/8801624749176?text=Hi%20Nik%2C%20I%27d%20like%20help%20choosing%20the%20right%20AI%20UGC%20plan%20for%20my%20brand." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.18 8.18 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24Zm-3.52 3.66c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07s.89 2.39 1 2.56c.14.17 1.76 2.67 4.25 3.73 2.1.89 2.54.72 2.97.67.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43h-.47Z"/></svg>Chat on WhatsApp</a><a class="btn ghost" href="mailto:ads.craaft@gmail.com?subject=AI%20UGC%20Ads%20%E2%80%93%20Which%20Plan%20Fits%20My%20Brand%3F&amp;body=Hi%20Nik%20%26%20Crafts%20Creative%20team%2C%0A%0AI%27d%20like%20some%20help%20choosing%20the%20right%20option%20for%20my%20brand.%0A%0ABrand%20/%20product%20name%3A%0AWebsite%20or%20store%20link%3A%0AAd%20style%20I%27m%20interested%20in%3A%0APreferred%20start%20date%3A%0A%0AI%20can%20share%20the%20product%20details%20and%20the%20script.%0A%0ALooking%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards%2C%0A" data-gmail="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ads.craaft@gmail.com&amp;su=AI%20UGC%20Ads%20%E2%80%93%20Which%20Plan%20Fits%20My%20Brand%3F&amp;body=Hi%20Nik%20%26%20Crafts%20Creative%20team%2C%0A%0AI%27d%20like%20some%20help%20choosing%20the%20right%20option%20for%20my%20brand.%0A%0ABrand%20/%20product%20name%3A%0AWebsite%20or%20store%20link%3A%0AAd%20style%20I%27m%20interested%20in%3A%0APreferred%20start%20date%3A%0A%0AI%20can%20share%20the%20product%20details%20and%20the%20script.%0A%0ALooking%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards%2C%0A">Email us</a><button class="btn ghost" id="p-copy" type="button">Copy email: ads.craaft@gmail.com</button></div>
-<span class="copied" id="p-copied" role="status"></span></section>
-<footer>
-  <div class="flinks">
-    <button type="button" data-policy="delivery">Delivery Terms</button>
-    <button type="button" data-policy="revisions">Revision Policy</button>
-    <button type="button" data-policy="rights">Usage Rights</button>
-  </div>
-  © <span id="p-yr">2026</span> Crafts Creative
-</footer>
-
-<script>
-(function(){
-  var P=50,OLD=70,MAX=10,q=1,o=document.getElementById('p-q'),sl=document.getElementById('p-slider'),ord=document.getElementById('p-ord');
-  var BODY1="Hi Crafts Creative team,\n\nI'd like to order ";
-  var BODY2="\n\nBrand / product name:\nWebsite or store link:\nAd style I'm interested in:\n\nI can share the product details and the script.\n\nLooking forward to hearing from you.\n\nBest regards,\n";
-  function money(v){return '$'+v.toLocaleString('en-US')}
-  function r(){
-    var l=q+(q>1?' videos':' video');
-    document.getElementById('p-tot').textContent=money(q*P);
-    document.getElementById('p-sv').textContent='You save '+money(q*(OLD-P));
-    document.getElementById('p-n').textContent=l;
-    document.getElementById('p-qu').textContent=q>1?'videos':'video';
-    var cl=Math.min(Math.max(q,1),MAX);
-    sl.value=cl;
-    sl.style.setProperty('--fill',((cl-1)/(MAX-1)*100).toFixed(1)+'%');
-    document.querySelectorAll('.quick button').forEach(function(b){b.classList.toggle('on',+b.dataset.q===q);});
-    var days=q+(q>1?' days':' day');
-    document.getElementById('p-dl').textContent=days;
-    var su='AI UGC Video Order – '+l, bo=BODY1+l+' ('+money(q*P)+' total, delivery in about '+days+').'+BODY2;
-    ord.href='mailto:ads.craaft@gmail.com?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(bo);
-    ord.dataset.gmail='https://mail.google.com/mail/?view=cm&fs=1&to=ads.craaft@gmail.com&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(bo);
-    var u=document.getElementById('p-unlock');
-    if(u){ u.hidden=true; }
-  }
-  document.getElementById('p-inc').onclick=function(){if(q<MAX){q++;o.value=q;r();}};
-  document.getElementById('p-dec').onclick=function(){if(q>1){q--;o.value=q;r();}};
-  o.oninput=function(){var v=parseInt(o.value,10);if(v>=1){q=Math.min(v,MAX);if(v>MAX)o.value=MAX;r();}};
-  o.onblur=function(){o.value=q;};
-  sl.oninput=function(){q=parseInt(sl.value,10);o.value=q;r();};
-  document.querySelectorAll('.quick button').forEach(function(b){b.onclick=function(){q=+b.dataset.q;o.value=q;r();};});
-  r();
-})();
-document.addEventListener('click',function(e){
-  var a=e.target.closest('[data-gmail]'); if(!a)return;
-  if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){e.preventDefault();window.open(a.dataset.gmail,'_blank','noopener');}
-});
-document.getElementById('p-copy').onclick=function(){
-  navigator.clipboard.writeText('ads.craaft@gmail.com').then(function(){document.getElementById('p-copied').textContent='Email copied ✓'});
-};
-document.getElementById('p-yr').textContent=new Date().getFullYear();
-</script>
-</div>
+<!-- FLOATING QUICK WHATSAPP BUTTON -->
+<a class="float-wa" id="floatWa" href="https://wa.me/8801624749176?text=Hi%20Nik%2C%20I%27m%20interested%20in%20AI%20UGC%20video%20ads%20from%20Crafts%20Creative." target="_blank" rel="noopener" aria-label="Chat with Nik on WhatsApp">
+  <span class="fdot"></span>
+  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.18 8.18 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24Zm-3.52 3.66c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07s.89 2.39 1 2.56c.14.17 1.76 2.67 4.25 3.73 2.1.89 2.54.72 2.97.67.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43h-.47Z"/></svg>
+  <span>Chat with Nik</span>
+</a>
 
 <!-- POLICY MODAL -->
 <div class="pmodal" id="pModal" role="dialog" aria-modal="true" aria-label="Policy details">
@@ -902,11 +699,16 @@ document.getElementById('p-yr').textContent=new Date().getFullYear();
 </div>
 
 <script>
-// Policy modal + Two-page router + Live Scroll-Spy Active Nav Glow
+// Desktop Gmail Compose + Policy Modal + Live Scroll-Spy Active Nav Glow
 (function(){
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-gmail]'); if(!a)return;
+    if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){e.preventDefault();window.open(a.dataset.gmail,'_blank','noopener');}
+  });
+
   var POL={
-    delivery:{t:"Delivery & Turnaround",b:"<p>Single video orders ($50/video) deliver at 1 day per video ordered (e.g. 3 videos in ~3 days).</p><p>Monthly plans (20–40 videos/mo) and Dedicated Editor plans (45–50 videos/mo) deliver in steady scheduled batches. All ads arrive ready to post in 9:16 vertical format.</p>"},
-    revisions:{t:"Revision Policy",b:"<p>Premium ($900/mo) and Platinum ($1,200/mo) include unlimited refinements within your approved script — hooks, captions, pacing, voiceover and visuals.</p><p>Basic ($600/mo) and single orders include limited refinement rounds.</p>"},
+    delivery:{t:"Delivery & Turnaround",b:"<p>Single video orders deliver at 1 day per video ordered (e.g. 3 videos in ~3 days).</p><p>Multi-video batches and ongoing creative pipelines deliver on a steady schedule agreed at kickoff. All ads arrive ready to post in 9:16 vertical format.</p>"},
+    revisions:{t:"Revision Policy",b:"<p>Every project includes fast refinements within your approved script — hooks, captions, pacing, voiceover and visuals — so your ad is ready to scale.</p>"},
     rights:{t:"Commercial Usage Rights",b:"<p>Every delivered ad includes full commercial usage rights for Meta Reels, Facebook, TikTok, YouTube Shorts and paid social campaigns, with zero creator buyout fees.</p>"}
   };
   var pm=document.getElementById('pModal');
@@ -923,59 +725,66 @@ document.getElementById('p-yr').textContent=new Date().getFullYear();
   pm.onclick=function(e){if(e.target===pm)closePm();};
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pm.classList.contains('open'))closePm();});
 
-  var home=document.getElementById('pg-home'), pr=document.getElementById('pg-pricing');
   var homeSecs=['top','work','services','process','reviews','faq','contact'];
 
   function updateNavGlow(){
     var atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
-    if(!home.hidden){
-      var cur='top';
-      if(atBottom){ cur='contact'; }
-      else {
-        var line = window.scrollY + 180;
-        for(var i=0;i<homeSecs.length;i++){
-          var el=document.getElementById(homeSecs[i]);
-          if(el && el.offsetTop <= line) cur=homeSecs[i];
-        }
+    var cur='top';
+    if(atBottom){ cur='contact'; }
+    else {
+      var line = window.scrollY + 180;
+      for(var i=0;i<homeSecs.length;i++){
+        var el=document.getElementById(homeSecs[i]);
+        if(el && el.offsetTop <= line) cur=homeSecs[i];
       }
-      document.querySelectorAll('#pg-home [data-hsec]').forEach(function(a){
-        var on = a.getAttribute('data-hsec')===cur;
-        a.classList.toggle('on', on);
-        if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
-      });
-    } else {
-      var pcur='pricing';
-      var pFaq=document.getElementById('p-faq'), pCon=document.getElementById('p-contact');
-      var pline=window.scrollY + 200;
-      if(atBottom || (pCon && pCon.offsetTop <= pline)) pcur='p-contact';
-      else if(pFaq && pFaq.offsetTop <= pline) pcur='p-faq';
-      document.querySelectorAll('#pg-pricing [data-psec]').forEach(function(a){
-        var on = a.getAttribute('data-psec')===pcur;
-        a.classList.toggle('on', on);
-      });
     }
+    document.querySelectorAll('#pg-home [data-hsec]').forEach(function(a){
+      var on = a.getAttribute('data-hsec')===cur;
+      a.classList.toggle('on', on);
+      if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
   }
 
-  function route(){
-    var h=location.hash, isPr=(h==='#pricing'||h.indexOf('#p-')===0);
-    var changed = pr.hidden===isPr;
-    home.hidden=isPr; pr.hidden=!isPr;
-    if(isPr){
-      document.querySelectorAll('#pg-home .card.playing').forEach(function(c){
-        var t=c.querySelector('.thumb'); t.innerHTML=t.dataset.orig; c.classList.remove('playing');
-      });
-    }
-    document.title = isPr ? 'Crafts Creative | AI UGC Video Pricing' : 'Crafts Creative | E-commerce AI UGC Ads';
-    var t = (h && h!=='#pricing') ? document.getElementById(h.slice(1)) : null;
-    if(t){ t.scrollIntoView(changed ? {behavior:'instant'} : undefined); }
-    else if(changed){ window.scrollTo({top:0,behavior:'instant'}); }
-    updateNavGlow();
+  var fwa=document.getElementById('floatWa');
+  function updateFloatWa(){
+    var nearBottom=(window.innerHeight+window.scrollY)>=(document.documentElement.scrollHeight-260);
+    fwa.classList.toggle('show', window.scrollY>340 && !nearBottom);
   }
 
-  window.addEventListener('hashchange',route);
-  window.addEventListener('scroll',updateNavGlow,{passive:true});
+  // Cursor-tracking radial spotlight on cards (desktop)
+  if(!window.matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('#pg-home .bcard,#pg-home .rcard,#pg-home .steps li').forEach(function(el){
+      var sp=document.createElement('span'); sp.className='spot-aura'; sp.setAttribute('aria-hidden','true');
+      el.insertBefore(sp, el.firstChild);
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        el.style.setProperty('--mx',(e.clientX-r.left)+'px');
+        el.style.setProperty('--my',(e.clientY-r.top)+'px');
+      });
+      el.addEventListener('mouseleave',function(){
+        el.style.setProperty('--mx','-999px');
+        el.style.setProperty('--my','-999px');
+      });
+    });
+  }
+
+  // Smooth hero stat count-up animation
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('#pg-home .stat b[data-count]').forEach(function(b){
+      var target=+b.dataset.count, suf=b.dataset.suf||'', start=performance.now(), dur=900;
+      function tick(now){
+        var p=Math.min((now-start)/dur,1), ease=1-Math.pow(1-p,3);
+        b.textContent=Math.max(1,Math.round(target*ease))+suf;
+        if(p<1)requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  window.addEventListener('scroll',function(){updateNavGlow();updateFloatWa();},{passive:true});
   window.addEventListener('resize',updateNavGlow,{passive:true});
-  route();
+  updateNavGlow();
+  updateFloatWa();
 })();
 </script>
 </body></html>
